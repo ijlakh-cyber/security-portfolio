@@ -12,7 +12,7 @@ Cloud environment: Live multi-user Azure training tenant
 Services: Azure Functions, Azure Storage, Managed Identities, App Service Networking  
 Tools: Azure Portal  
 Access level: Reader (read-only)  
-Scope: func-intern-notify and its associated storage account, compared against the production compute baseline.
+Scope: func-intern-notify and its associated storage account, compared against the production compute baseline
 
 ## Documentation & Redaction
 
@@ -64,21 +64,22 @@ To reiterate the problem, lack of a managed identity means that this Function Ap
 
 Identity is only one part of the picture. The pre-production deployment also includes a storage account, which must be configured securely. The next step is to determine whether data stored in this storage account is exposed to anyone outside the intended users. Lo and behold, one of these containers stands out from the rest. 
 
-
 ![lab4-07](Screenshots/Lab4/lab4-07.png) 
 <sup><sub> **Figure 7: The container's anonymous access level has been set to Blob.** </sub></sup>
 
-A container set to Blob allows anyone with a blob's URL to read that file without signing in. Unlike Private, access does not require authentication. This means that this container is configured to allow unauthenticated access to individual files. Examination of the file within the blob reveals a URL. A private-browser test of this URL confirms that the file can actually be opened without credentials.
+A container set to Blob allows anyone with a blob's URL to read that file without signing in. Unlike Private, access does not require authentication. This means that this container is configured to allow unauthenticated access to individual files. Examination of the file contents reveals a URL. A private-browser test of this URL confirms that the file can actually be opened without credentials.
 
 ![lab4-08](Screenshots/Lab4/lab4-08.png) 
-<sup><sub> **Figure 8: The blob container's exposed URL.** </sub></sup>
+<sup><sub> **Figure 8: The URL of the exposed blob.** </sub></sup>
 
 ![lab4-09](Screenshots/Lab4/lab4-09.png) 
-<sup><sub> **Figure 9: Private-browser test reveals the file can be accessed anonymously.** </sub></sup>
+<sup><sub> **Figure 9: A private-browser test reveals the file can be accessed anonymously.** </sub></sup>
+
+The pre-production storage account contains data that can be accessed anonymously by anyone with the blob's URL. Thus the deployment has exposed data far beyond its intended users.
 
 ### Step 4: The Door — Inbound Network Access
 
-[Investigation, evidence, finding and impact.]
+
 
 ### Step 5: The Call — Risk Assessment
 
