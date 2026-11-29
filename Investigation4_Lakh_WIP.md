@@ -113,9 +113,13 @@ Finally, while the regional mismatch presents potential operational and financia
 ## Recommendations
 
 - **Storage Exposure:** Close the exposed container straight away. Disable anonymous access to the identified storage container. Verify that the previously accessible blob can no longer be opened without authentication.
+  
 - **Inbound Network Access:** Add a single deny rule to the Function App's inbound access restrictions, which will cause unmatched traffic to be implicitly denied.
+  
 - **Workload Identity:** Attach a user-assigned managed identity to the Function App and assign it an appropriately scoped role on the storage account. Remove the existing stored credential and use the managed identity for authentication.
+  
 - **Regional Placement:** Redeploy the pre-production Function App into the healthy production stack's region.
+  
 - **Deployment Governance:** Introduce a pre-production deployment checklist covering regional placement, workload identity, storage security, and inbound network access. This will help address these configuration issues before the next deployment reaches production in such a sorry state.
 
 ## Key Takeaways
