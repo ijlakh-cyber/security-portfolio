@@ -79,7 +79,17 @@ The pre-production storage account contains data that can be accessed anonymousl
 
 ### Step 4: The Door — Inbound Network Access
 
+While the previous finding examined whether data could be accessed anonymously, the next step is to examine access to the application itself. Even if the storage account were secured, the Function App could still be unnecessarily reachable from the internet. This service was designed to run scheduled jobs and should not need to accept inbound requests from arbitrary sources. The baseline shows a good example of this. 
 
+![lab4-10](Screenshots/Lab4/lab4-10.png) 
+<sup><sub> **Figure 10: The healthy Function App with the appropriate access restrictions.** </sub></sup>
+
+Unfortunately, the deployment under review did not consider this risk. An analysis of the pre-production Function App reveals that inbound access restrictions were not configured, allowing traffic from any source. The front door has been left wide open. 
+
+![lab4-11](Screenshots/Lab4/lab4-11.png) 
+<sup><sub> **Figure 11: The pre-production Function App has absolutely no restrictions.** </sub></sup>
+
+This configuration unnecessarily increases the Function App's attack surface by allowing inbound traffic from arbitrary sources. As demonstrated by the production baseline, this exposure can be prevented through appropriate access restrictions.
 
 ### Step 5: The Call — Risk Assessment
 
