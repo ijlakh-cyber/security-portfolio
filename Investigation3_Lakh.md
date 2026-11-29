@@ -134,14 +134,20 @@ The PIM export identified the assigned user and confirmed that the Owner assignm
 
 ## Recommendations
 - Review whether the assigned user requires Owner privileges at the hidden resource group scope.
+  
 - Where unnecessary, replace Owner with a less privileged role that meets the user's requirements.
+  
 - Consider replacing permanent active access with an eligible PIM assignment requiring activation.
+  
 - Conduct regular reviews of privileged assignments to identify excessive or outdated access.
   
 ## Key Takeaways
 - Permanent privileged access should be regularly reviewed against the principle of least privilege.
+  
 - No single tool provides complete visibility into Azure role assignments.
+  
 - IAM, CLI, Resource Graph, and PIM synergise very well.
+  
 - Correlating evidence across multiple sources is necessary to establish the identity and permissions behind an assignment.
   
 ## Unexpected Findings
