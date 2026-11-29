@@ -62,7 +62,19 @@ To reiterate the problem, lack of a managed identity means that this Function Ap
 
 ### Step 3: The Leak — Storage Exposure
 
-Identity is only one part of the picture. The pre-production deployment also includes a storage account, which must be configured securely. The next step is to determine whether data stored in this storage account is exposed to anyone outside the intended users.
+Identity is only one part of the picture. The pre-production deployment also includes a storage account, which must be configured securely. The next step is to determine whether data stored in this storage account is exposed to anyone outside the intended users. Lo and behold, one of these containers stands out from the rest. 
+
+
+![lab4-07](Screenshots/Lab4/lab4-07.png) 
+<sup><sub> **Figure 7: The container's anonymous access level has been set to Blob.** </sub></sup>
+
+A container set to Blob allows anyone with a blob's URL to read that file without signing in. Unlike Private, access does not require authentication. This means that this container is configured to allow unauthenticated access to individual files. Examination of the file within the blob reveals a URL. A private-browser test of this URL confirms that the file can actually be opened without credentials.
+
+![lab4-08](Screenshots/Lab4/lab4-08.png) 
+<sup><sub> **Figure 8: The blob container's exposed URL.** </sub></sup>
+
+![lab4-09](Screenshots/Lab4/lab4-09.png) 
+<sup><sub> **Figure 9: Private-browser test reveals the file can be accessed anonymously.** </sub></sup>
 
 ### Step 4: The Door — Inbound Network Access
 
