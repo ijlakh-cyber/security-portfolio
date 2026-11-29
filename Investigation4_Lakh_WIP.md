@@ -91,12 +91,6 @@ Unfortunately, the deployment under review did not consider this risk. An analys
 
 This configuration unnecessarily increases the Function App's attack surface by allowing inbound traffic from arbitrary sources. As demonstrated by the production baseline, this exposure can be prevented through appropriate access restrictions.
 
-### Step 5: The Call — Risk Assessment
-
-[Identify the finding requiring immediate remediation.]
-
-[Explain the reasoning behind prioritising active exposure over configuration hygiene and potential risks.]
-
 ## Summary of Findings
 
 | Finding | Significance | Priority |
@@ -105,6 +99,16 @@ This configuration unnecessarily increases the Function App's attack surface by 
 | Inbound Access | The Function App allows inbound traffic from any source, unnecessarily increasing its attack surface. | High |
 | Workload Identity | The Function App lacks a managed identity, requiring an alternative authentication method to access its dependencies. If stored credentials are used, they introduce additional exposure risk. | Medium |
 | Regional Placement | The pre-production deployment is located in a different region from the production baseline, potentially introducing latency and inter-region data transfer costs. | Low |
+
+### The Call — Risk Assessment
+
+The most urgent finding is the anonymous access configured on the pre-production storage account. This exposure was actively verified through a private-browser test, confirming that files could be accessed without authentication by anyone with the relevant blob URL. This presents a significant risk to the confidentiality of stored data and should be immediately addressed before the deployment progresses any further.
+
+Unrestricted inbound access presents the next greatest concern. Although no unauthorised activity was found in this review, allowing traffic from any source exposes the Function App unnecessarily.
+
+The absence of a managed identity is also a concern, as other authentication methods may bring about risks with credential storage. Moving towards managed identity authentication can eliminate the need for stored credentials, reducing the risk of theft.
+
+Finally, while the regional mismatch presents potential operational and financial implications, it does not carry the same weight as the other findings. When the other issues are addressed, the regional placement can be corrected as part of the next deployment.
 
 ## Recommendations
 
