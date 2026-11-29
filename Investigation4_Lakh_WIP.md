@@ -40,11 +40,29 @@ This deviation from the baseline is significant because there are two factors to
 
 ### Step 2: The Who — Workload Identity
 
-It is important to find out how the deployment authenticates to its dependencies. After all, identity is the new perimeter.
+It is important to find out how the deployment authenticates to its dependencies. After all, identity is the new perimeter. This healthy production Function App has its own identity and associated scoped role assignments. It can access this storage account because Azure has explicitly granted that identity permission.
+
+![lab4-03](Screenshots/Lab4/lab4-03.png) 
+<sup><sub> **Figure 3: The healthy Function App has an assigned user identity.** </sub></sup>
+
+
+![lab4-04](Screenshots/Lab4/lab4-04.png) 
+<sup><sub> **Figure 4: The identity has scoped role assignments in the stack.** </sub></sup>
+
+This is the correct way to handle authentication to avoid leaking credentials. If there is no secret to store, then there is no secret to steal. Unfortunately the deployment under review does not follow this configuration. Its Function App has no user assigned identity at all, which means it is authenticating some other way.
+
+![lab4-05](Screenshots/Lab4/lab4-05.png) 
+<sup><sub> **Figure 5: The pre-production Function App does not have an assigned user identity.** </sub></sup>
+
+![lab4-06](Screenshots/Lab4/lab4-06.png) 
+<sup><sub> **Figure 6: The pre-production Function App does not have a system assigned identity either.** </sub></sup>
+
+To reiterate the problem, lack of a managed identity means that this Function App likely authenticates with a stored credential. This is bad security hygiene, as that secret risks exposure by nature of its existence.  
+
 
 ### Step 3: The Leak — Storage Exposure
 
-[Investigation, evidence, verification and impact.]
+Identity is only one part of the picture. The next question is whether the storage dependency itself has been configured securely, or whether its data is exposed beyond the intended users.
 
 ### Step 4: The Door — Inbound Network Access
 
