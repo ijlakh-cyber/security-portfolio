@@ -28,8 +28,15 @@ The review examined four areas of the pre-production deployment: focusing on reg
 
 ### Step 1: The Where — Regional Placement
 
+The first area of concern is immediately obvious at the outset. The deployment under review sits in a different region than the established production baseline. 
+
 ![lab4-01](Screenshots/Lab4/lab4-01.png) 
-<sup><sub> **Figure 1: The Azure Access Control (IAM) blade at subscription scope.** </sub></sup>
+<sup><sub> **Figure 1: The pre-production deployment sits in australiaeast.** </sub></sup>
+
+![lab4-02](Screenshots/Lab4/lab4-02.png) 
+<sup><sub> **Figure 2: The healthy production stack sits in centralus.** </sub></sup>
+
+This deviation from the baseline is significant because there are two factors to consider every time that data crosses that regional boundary. The first is latency, as the data would have to travel very far between regions, causing delays. The second is cost, because while putting data into the stack is typically free (i.e. data ingress), taking it out of or moving it across regions generally isn't (i.e. data egress). 
 
 ### Step 2: The Who — Workload Identity
 
