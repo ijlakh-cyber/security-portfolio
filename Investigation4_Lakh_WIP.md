@@ -62,7 +62,7 @@ To reiterate the problem, lack of a managed identity means that this Function Ap
 
 ### Step 3: The Leak — Storage Exposure
 
-Identity is only one part of the picture. The next question is whether the storage dependency itself has been configured securely, or whether its data is exposed beyond the intended users.
+Identity is only one part of the picture. The pre-production deployment also includes a storage account, which must be configured securely. The next step is to determine whether data stored in this storage account is exposed to anyone outside the intended users.
 
 ### Step 4: The Door — Inbound Network Access
 
