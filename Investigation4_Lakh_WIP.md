@@ -99,7 +99,12 @@ This configuration unnecessarily increases the Function App's attack surface by 
 
 ## Summary of Findings
 
-[Consolidate the four findings, their significance, and their respective priorities.]
+| Finding | Significance | Priority |
+|---|---|---|
+| Storage Exposure | A storage container permits anonymous blob access, and testing confirmed that a file can be accessed without authentication. | Very High |
+| Inbound Access | The Function App allows inbound traffic from any source, unnecessarily increasing its attack surface. | High |
+| Workload Identity | The Function App lacks a managed identity, requiring an alternative authentication method to access its dependencies. If stored credentials are used, they introduce additional exposure risk. | Medium |
+| Regional Placement | The pre-production deployment is located in a different region from the production baseline, potentially introducing latency and inter-region data transfer costs. | Low |
 
 ## Recommendations
 
