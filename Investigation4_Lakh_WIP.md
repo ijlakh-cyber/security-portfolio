@@ -57,7 +57,7 @@ This is the correct way to handle authentication to avoid leaking credentials. I
 ![lab4-06](Screenshots/Lab4/lab4-06.png) 
 <sup><sub> **Figure 6: The pre-production Function App does not have a system assigned identity either.** </sub></sup>
 
-To reiterate the problem, lack of a managed identity means that this Function App likely authenticates with a stored credential. This is bad security hygiene, as that secret risks exposure by nature of its existence.  
+To reiterate the problem, lack of a managed identity means that this Function App must use an alternative authentication method if it is to access its dependencies. If that method relies on a stored credential, that secret introduces an additional risk of exposure.
 
 
 ### Step 3: The Leak — Storage Exposure
