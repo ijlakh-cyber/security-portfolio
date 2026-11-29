@@ -22,13 +22,13 @@ Screenshots included in this report have been selectively censored to remove sen
 
 The review followed a baseline comparison approach, rather than working from a predefined list of deployment requirements. The intern's deployment was directly compared against a healthy production stack. This provided a working configuration baseline of how production deployments are typically configured and highlighted potential security or operational weaknesses.
 
-The review examined four areas of the pre-production deployment: focusing on regional placement, workload identity, storage security, and inbound network access. Any risks were then assessed to determine their potential impact, and appropriate remediations were given. 
+The review examined four areas of the pre-production deployment: regional placement, workload identity, storage security, and inbound network access. Any risks were then assessed to determine their potential impact, and appropriate remediations were given. 
 
 ## The Deployment Review
 
 ### Step 1: The Where — Regional Placement
 
-The first area of concern is immediately obvious at the outset. The deployment under review sits in a different region than the established production baseline. 
+The first area of concern is immediately obvious at the outset. The deployment under review sits in a different region from the established production baseline. 
 
 ![lab4-01](Screenshots/Lab4/lab4-01.png) 
 <sup><sub> **Figure 1: The healthy production stack sits in centralus.** </sub></sup>
@@ -49,7 +49,7 @@ It is important to find out how the deployment authenticates to its dependencies
 ![lab4-04](Screenshots/Lab4/lab4-04.png) 
 <sup><sub> **Figure 4: The identity has scoped role assignments in the stack.** </sub></sup>
 
-This is the correct way to handle authentication to avoid leaking credentials. If there is no secret to store, then there is no secret to steal. Unfortunately the deployment under review does not follow this configuration. Its Function App has no user assigned identity at all, which means it is authenticating some other way.
+This is the correct way to handle authentication to avoid leaking credentials. If there is no secret to store, then there is no secret to steal. Unfortunately the deployment under review does not follow this configuration. Its Function App has no managed identity configured at all, which means it is authenticating some other way.
 
 ![lab4-05](Screenshots/Lab4/lab4-05.png) 
 <sup><sub> **Figure 5: The pre-production Function App does not have an assigned user identity.** </sub></sup>
@@ -129,7 +129,7 @@ Finally, while the regional mismatch presents potential operational and financia
   
 - **Exposure Beats Hygiene. Active Beats Potential:** Confirmed exposure deserves greater urgency than general configuration weaknesses or theoretical risks.
 
-- **Review Before Release:** Pre-production reviews help catch configuration weaknesses before they reach production
+- **Review Before Release:** Pre-production reviews help catch configuration weaknesses before they reach production.
 
 ## Unexpected Findings
 
