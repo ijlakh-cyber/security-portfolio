@@ -50,7 +50,9 @@ Azure Policy's Audit effect identifies and records non-compliant resources witho
 
 ## Summary of Findings
 1. Naming convention violations: An improperly named resource group was provisioned outside the established organisational naming standard. The deployment itself was also misnamed.
+   
 2. Governance enforcement failure: The assigned naming convention policy was configured with the 'Audit' effect, allowing non-compliant resources to be created.
+   
 3. Insufficient deployment oversight: The deployment was performed using temporary Contributor access, while the existing governance controls were insufficient to prevent non-compliant provisioning.
 
 ## Recommendations
@@ -58,7 +60,9 @@ It is clear that in this situation, monitoring this violation is not sufficient.
 
 ## Key Takeaways
 - Azure Policy effects determine whether non-compliant resources are merely identified or actively prevented from being deployed. The distinction between Audit and Deny is particularly important when implementing preventative governance controls.
+  
 - Investigation of unexpected resource provisioning involves the analysis of Azure Resource Groups, resource tags, and ARM deployment history.
+  
 - Correlate deployment history with Activity Logs earlier in the process during future investigations to establish a more reliable timeline of events and identify the identity responsible for each operation.
 
 ## Unexpected Findings
