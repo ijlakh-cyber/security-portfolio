@@ -3,7 +3,7 @@
 Documented cloud security investigations, built in a live Azure tenant
 (Mad Hat Labs, a multi-user training environment).
 
-Target role: SOC Analyst 
+Target role: SOC Analyst | 
 Currently: Cybersecurity Consultant | Remote
 Contact: ij.sec@protonmail.com · www.linkedin.com/in/isaaclakh
 
