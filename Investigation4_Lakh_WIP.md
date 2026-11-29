@@ -1,5 +1,5 @@
 # The Friday Deploy
-## Pre-Production Security Review of an Azure Function App
+## Pre-Production Deployment Review of an Azure Function App
 
 ## Scenario
 
@@ -20,15 +20,16 @@ Screenshots included in this report have been selectively censored to remove sen
 
 ## Review Methodology
 
-The review followed a baseline comparison approach, rather than working from a predefined list of deployment requirements. The intern's deployment was directly compared against a healthy production deployment, which served as a working configuration baseline. This provided a reference point for identifying differences in how the two deployments were configured and highlighted potential security or operational weaknesses.
+The review followed a baseline comparison approach, rather than working from a predefined list of deployment requirements. The intern's deployment was directly compared against a healthy production stack. This provided a working configuration baseline of how production deployments are typically configured and highlighted potential security or operational weaknesses.
 
-The review examined four areas of the deployment, focusing on regional placement, workload identity, storage security, and inbound network access. Any findings were then assessed to determine their potential impact and establish remediation priorities where necessary.
+The review examined four areas of the pre-production deployment: focusing on regional placement, workload identity, storage security, and inbound network access. Any risks were then assessed to determine their potential impact, and appropriate remediations were given. 
 
 ## The Deployment Review
 
 ### Step 1: The Where — Regional Placement
 
-[Investigation, evidence, finding and impact.]
+![lab4-01](Screenshots/Lab4/lab4-01.png) 
+<sup><sub> **Figure 1: The Azure Access Control (IAM) blade at subscription scope.** </sub></sup>
 
 ### Step 2: The Who — Workload Identity
 
