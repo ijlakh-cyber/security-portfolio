@@ -126,5 +126,15 @@ Finally, while the regional mismatch presents potential operational and financia
 - **Baseline Comparisons:** Production environments can provide a useful reference when reviewing new deployments.
 
 - **Verify, Don't Assume:** Test potential exposures to establish whether they are genuinely accessible.
+  
+- **Exposure Beats Hygiene. Active Beats Potential:** Confirmed exposure deserves greater urgency than general configuration weaknesses or theoretical risks.
 
-- **Review Before Release:** Pre-production reviews help catch configuration weaknesses before they reach production.
+- **Review Before Release:** Pre-production reviews help catch configuration weaknesses before they reach production
+
+## Unexpected Findings
+
+- **Identity and Permissions:** Attaching a managed identity does not automatically grant access to resources. It must also receive the appropriate role assignment at the required scope.
+  
+- **Blob-Level Exposure:** Anonymous Blob access does not make an entire storage account public, but it does allow access to individual blobs when their URLs are known.
+
+- **Configuration vs. Exposure:** A potentially insecure configuration does not always mean a resource is publicly accessible. Verify the actual exposure before assessing its impact.
