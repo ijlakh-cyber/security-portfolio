@@ -123,7 +123,8 @@ Finally, while the regional mismatch presents potential operational and financia
 - **Deployment Governance:** Introduce a pre-production deployment checklist covering regional placement, workload identity, storage security, and inbound network access. This will help address these configuration issues before the next deployment reaches production in such a sorry state.
 
 ## Key Takeaways
-- [Lessons about reviewing deployments against an established baseline.]
-- [Importance of verifying exposure rather than assuming it.]
-- [Risk prioritisation and proactive security reviews.]
-- [Cloud security considerations, including regional placement and egress costs.]
+- **Baseline Comparisons:** Production environments can provide a useful reference when reviewing new deployments.
+
+- **Verify, Don't Assume:** Test potential exposures to establish whether they are genuinely accessible.
+
+- **Review Before Release:** Pre-production reviews help catch configuration weaknesses before they reach production.
