@@ -36,7 +36,24 @@ With the workload's subnet successfully identified, the next step is to examine 
 
 ### 2. NSG - Hop 2
 
-[Document the NSG configuration and relevant inbound/outbound rules.]
+An NSG acts as a filter for network traffic entering and leaving a subnet or network interface. It uses rules to determine which traffic is allowed or denied based on factors such as source, destination, port, and protocol.
+
+The investigation finds an NSG associated with the subnet where the application workload originates.
+
+![lab5-02](Screenshots/Lab5/lab5-02.png) 
+<sup><sub> **Figure 2: The NSG is clearly associated with the snet-workload.** </sub></sup>
+
+![lab5-03](Screenshots/Lab5/lab5-03.png) 
+<sup><sub> **Figure 3: The filtering configuration of the NSG as shown by its inbound and outbound rules. Note the custom inbound rule.** </sub></sup>
+
+There are no custom outbound rules, so the default outbound rules apply. However there is one custom inbound rule. The HTTPS exception at priority 310 takes precedence because over the default deny, because lower priority numbers are evaluated first.
+
+A deeper look into this rule reveals that only one IP on the entire internet is allowed to reach this workload over 443.
+
+![lab5-04](Screenshots/Lab5/lab5-04.png) 
+<sup><sub> **Figure 3: The filtering configuration of the NSG as shown by its inbound and outbound rules. Note the custom inbound rule.** </sub></sup>
+
+
 
 ### 3. Route Table - Hop 3
 
