@@ -8,10 +8,10 @@ The organisation, now wary following a recent security breach, has requested an 
 
 ## Environment
 Platform: Microsoft Azure  
-Cloud environment: Live multi-user Azure training tenant  
+Cloud Environment: Live multi-user Azure training tenant  
 Services: Azure Resource Manager (RBAC), Microsoft Entra ID, Privileged Identity Management (PIM), Azure Resource Graph  
 Tools: Azure Portal, Azure CLI, Resource Graph Explorer (KQL), PIM  
-Access level: Reader (read-only), with one PIM-eligible Azure role  
+Access Level: Reader (read-only), with one PIM-eligible Azure role  
 Scope: Assigned training tenant, including Azure resource role assignments across management groups, subscriptions, resource groups, and individual resources.  
 
 ## Documentation & Redaction  
