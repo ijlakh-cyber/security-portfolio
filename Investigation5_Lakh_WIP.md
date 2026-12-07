@@ -46,12 +46,14 @@ The investigation finds an NSG associated with the subnet where the application 
 ![lab5-03](Screenshots/Lab5/lab5-03.png) 
 <sup><sub> **Figure 3: The filtering configuration of the NSG as shown by its inbound and outbound rules. Note the custom inbound rule.** </sub></sup>
 
-There are no custom outbound rules, so the default outbound rules apply. However there is one custom inbound rule. The HTTPS exception at priority 310 takes precedence because over the default deny, because lower priority numbers are evaluated first.
+There are no custom outbound rules, so the default outbound rules apply. However, there is one custom inbound rule. The HTTPS exception at priority 310 takes precedence over the custom deny rule at priority 4000, because lower priority numbers are evaluated first.
 
-A deeper look into this rule reveals that only one IP on the entire internet is allowed to reach this workload over 443.
+A closer look at this rule reveals that only one source IP is explicitly permitted to reach the workload over HTTPS (443).
 
 ![lab5-04](Screenshots/Lab5/lab5-04.png) 
-<sup><sub> **Figure 3: The filtering configuration of the NSG as shown by its inbound and outbound rules. Note the custom inbound rule.** </sub></sup>
+<sup><sub> **Figure 4: The only explicitly permitted source IP.** </sub></sup>
+
+The NSG establishes which traffic is permitted to reach the workload. The next step is to examine how traffic leaving the subnet is routed towards its destination.
 
 
 
