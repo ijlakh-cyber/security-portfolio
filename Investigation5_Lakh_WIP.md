@@ -29,7 +29,10 @@ The investigation follows the network path hop-by-hop from the workload subnet t
 
 The investigation first establishes where the application workload resides within the virtual network.  
 
-Figure 1: The VNet contains separate subnets for the application workload (origination point) and network appliance. The appliance can inspect and filter traffic routed through it.  
+![lab5-01](Screenshots/Lab5/lab5-01.png) 
+<sup><sub> **Figure 1: The VNet contains separate subnets for the application workload (origination point) and network appliance. The appliance can inspect and filter traffic routed through it.** </sub></sup>
+
+
 
 
 
