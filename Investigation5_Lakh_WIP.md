@@ -25,30 +25,28 @@ The investigation follows the network path hop-by-hop from the workload subnet t
 
 ## Investigation Procedure
 
-### 1. Virtual Network & Subnet
+### 1. VNet and Subnet - Hop 1
 
 The investigation first establishes where the application workload resides within the Vnet (virtual network).  
 
 ![lab5-01](Screenshots/Lab5/lab5-01.png) 
 <sup><sub> **Figure 1: The VNet contains separate subnets for the application workload (origination point) and network appliance. The appliance can inspect and filter traffic routed through it.** </sub></sup>
 
+With the workload's subnet successfully identified, the next step is to examine its associated NSG (network security group).
 
-
-
-
-### 2. Network Security Group
+### 2. NSG - Hop 2
 
 [Document the NSG configuration and relevant inbound/outbound rules.]
 
-### 3. Route Table
+### 3. Route Table - Hop 3
 
 [Document the associated route table, user-defined route, and next hop.]
 
-### 4. Private Endpoint
+### 4. Private Endpoint - Hop 4
 
 [Document the private endpoint configuration, associated NIC, and private IP.]
 
-### 5. Private DNS
+### 5. Private DNS - Hop 5
 
 [Document the private DNS zone, A record, and fully qualified domain name.]
 
