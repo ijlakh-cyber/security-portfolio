@@ -3,7 +3,7 @@
 
 ## Scenario
 
-The app team at the organisation has posted a ticket requesting an explanation of how a new service is able to communicate with a customer-data storage account. A hop-by-hop packet trace serves to shed light on this matter.  
+The app team has a new service running in snet-workload, and has discovered that it can communicate with the customer-data storage account. They don't understand how that connectivity is possible or what network path the traffic takes.
 
 
 ## Environment
@@ -21,13 +21,15 @@ Screenshots included in this report have been selectively censored to remove sen
 
 ## Methodology
 
-The investigation follows the network path from the workload subnet to the customer-data storage account, examining each layer of the Azure network stack to determine how traffic is filtered, routed, and resolved. 
+The investigation follows the network path hop-by-hop from the workload subnet to the customer-data storage account, examining each layer of the Azure network stack to determine how traffic is filtered, routed, and resolved. 
 
 ## Investigation Procedure
 
 ### 1. Virtual Network & Subnet
 
-[Document the workload VNet, subnet, and address range.]
+The investigation first establishes where the application workload resides within the virtual network.  
+
+
 
 ### 2. Network Security Group
 
