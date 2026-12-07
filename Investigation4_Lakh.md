@@ -8,10 +8,10 @@ An intern at the organisation, unfamiliar with deployment best practices, comple
 ## Environment
 
 Platform: Microsoft Azure  
-Cloud environment: Live multi-user Azure training tenant  
+Cloud Environment: Live multi-user Azure training tenant  
 Services: Azure Functions, Azure Storage, Managed Identities, App Service Networking  
 Tools: Azure Portal  
-Access level: Reader (read-only)  
+Access Level: Reader (read-only)  
 Scope: func-intern-notify and its associated storage account, compared against the production compute baseline
 
 ## Documentation & Redaction
