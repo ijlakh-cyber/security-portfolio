@@ -3,6 +3,7 @@
 
 ## Scenario
 
+The app team at the organisation has requested an explanation of how a new service is able to communicate with a customer-data storage account. A hop-by-hop packet trace should help shed light on this matter.  
 
 
 ## Environment
