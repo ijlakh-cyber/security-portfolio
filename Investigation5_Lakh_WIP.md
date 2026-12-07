@@ -27,7 +27,7 @@ The investigation follows the network path hop-by-hop from the workload subnet t
 
 ### 1. Virtual Network & Subnet
 
-The investigation first establishes where the application workload resides within the virtual network.  
+The investigation first establishes where the application workload resides within the Vnet (virtual network).  
 
 ![lab5-01](Screenshots/Lab5/lab5-01.png) 
 <sup><sub> **Figure 1: The VNet contains separate subnets for the application workload (origination point) and network appliance. The appliance can inspect and filter traffic routed through it.** </sub></sup>
