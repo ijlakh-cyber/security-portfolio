@@ -55,11 +55,21 @@ A closer look at this rule reveals that only one source IP is explicitly permitt
 
 The NSG establishes which traffic is permitted to reach the workload. The next step is to examine how traffic leaving the subnet is routed towards its destination.
 
-
-
 ### 3. Route Table - Hop 3
 
-[Document the associated route table, user-defined route, and next hop.]
+A route table serves this purpose, i.e. it contains routes that specify the next hop traffic should take to reach its destination.
+
+The investigation finds a route table associated with the subnet.
+
+![lab5-05](Screenshots/Lab5/lab5-05.png) 
+<sup><sub> **Figure 5: The route table is clearly associated with the snet-workload.** </sub></sup>
+
+Further inspection reveals that this route table contains a single UDR (user-defined route) 0.0.0.0/0 that directs all outbound internet-bound traffic through a virtual appliance for inspection. This is a common security practice known as forced tunneling.
+
+![lab5-06](Screenshots/Lab5/lab5-06.png) 
+<sup><sub> **Figure 6: The route table directs outbound traffic through this UDR.** </sub></sup>
+
+This establishes the expected route for outbound traffic, but the expected route is not always the trodden path.
 
 ### 4. Private Endpoint - Hop 4
 
