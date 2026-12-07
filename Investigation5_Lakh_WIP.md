@@ -1,5 +1,5 @@
 # Network Like an Operative
-*Tracing an Azure workload's network path to a private storage endpoint*
+## Tracing an Azure workload's network path to a private storage endpoint
 
 ## Scenario
 
