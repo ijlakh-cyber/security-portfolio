@@ -12,7 +12,7 @@ Cloud Environment: Live multi-user Azure training tenant
 Services: Virtual Networks, Subnets, Network Security Groups, User Defined Routes, Azure Private Endpoints, Private DNS  
 Tools: Azure Portal  
 Access Level: Reader (read-only)  
-Scope: vnet-lab-chap5, snet-workload, and associated network security, routing, and private endpoint configurations connecting the workload to stmadhatlabchap5.  
+Scope: vnet-lab-chap5, snet-workload, and associated network security, routing, and private endpoint configurations connecting the workload to stmadhatlabchap5  
 
 ## Documentation & Redaction
 
