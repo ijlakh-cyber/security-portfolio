@@ -40,12 +40,12 @@ The investigation finds an NSG associated with the subnet where the application 
 ![lab5-03](Screenshots/Lab5/lab5-03.png) 
 <sup><sub> **Figure 3: The filtering configuration of the NSG as shown by its inbound and outbound rules. Note the custom inbound rule.** </sub></sup>
 
-The workload subnet is associated with nsg-lab-workload. Its inbound rules include a custom HTTPS allow rule at priority 310 and a custom deny rule at priority 4000. Because lower priority numbers are evaluated first, the HTTPS exception takes precedence over the custom deny rule for traffic matching its conditions.
+The workload subnet is associated with nsg-lab-workload. There are no custom outbound rules, so the default outbound rules apply. Its inbound rules include a custom HTTPS allow rule at priority 310 and a custom deny rule at priority 4000. Because lower priority numbers are evaluated first, the HTTPS exception takes precedence over the custom deny rule for traffic matching its conditions.
 
 A closer look at the allow rule reveals that it permits traffic from one specific source IP over HTTPS (TCP port 443).
 
 ![lab5-04](Screenshots/Lab5/lab5-04.png) 
-<sup><sub> **Figure 4: The only explicitly permitted source IP.** </sub></sup>
+<sup><sub> **Figure 4: The source IP explicitly permitted by the custom HTTPS rule.** </sub></sup>
 
 The NSG therefore provides an outbound path for the workload to reach the private endpoint. The next step is to examine how the route table directs that traffic towards its destination.
 
@@ -63,9 +63,9 @@ Further inspection reveals that this route table contains a single UDR (user-def
 ![lab5-06](Screenshots/Lab5/lab5-06.png) 
 <sup><sub> **Figure 6: The route table directs outbound traffic through this UDR.** </sub></sup>
 
-This establishes the expected route for outbound traffic. However, the route table alone does not explain the full path traffic takes to its destination. The next step is to examine the storage account's network configuration and determine how it is reachable despite public network access being disabled.
+This establishes the expected route for outbound traffic, but the expected route is not always the trodden path.
 
-### 4. Private Endpoint - Hop 4
+### Hop 4. Private Endpoint — How is the storage account reachable?
 
 The reachable customer-data storage account's network settings are reviewed to establish its public accessibility.
 
@@ -83,7 +83,7 @@ This private IP is significant because Azure automatically creates a more specif
 
 The private endpoint explains how the workload can reach the storage account privately. The next step is to examine how the workload finds that endpoint.
 
-### 5. Private DNS - Hop 5
+### Hop 5. Private DNS — How does the workload find the endpoint?
 
 The final step examines the private DNS configuration to understand how the storage account's hostname is linked to the private endpoint.
 
