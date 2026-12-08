@@ -49,7 +49,7 @@ A closer look at the allow rule reveals that it permits traffic from one specifi
 
 The NSG therefore provides an outbound path for the workload to reach the private endpoint. The next step is to examine how the route table directs that traffic towards its destination.
 
-### 3. Route Table - Hop 3
+### Hop 3. Route Table — Where is the traffic sent?
 
 A route table serves this purpose, i.e. it contains routes that specify the next hop traffic should take to reach its destination.
 
@@ -63,7 +63,7 @@ Further inspection reveals that this route table contains a single UDR (user-def
 ![lab5-06](Screenshots/Lab5/lab5-06.png) 
 <sup><sub> **Figure 6: The route table directs outbound traffic through this UDR.** </sub></sup>
 
-This establishes the expected route for outbound traffic, but the expected route is not always the trodden path.
+This establishes the expected route for outbound traffic. However, the route table alone does not explain the full path traffic takes to its destination. The next step is to examine the storage account's network configuration and determine how it is reachable despite public network access being disabled.
 
 ### 4. Private Endpoint - Hop 4
 
