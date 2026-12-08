@@ -96,12 +96,12 @@ The DNS record confirms that the storage account's hostname resolves to the priv
 
 ```mermaid
 flowchart LR
-    A["App Subnet<br/>snet-workload<br/>10.60.1.0/24"]
-    B["DNS Lookup<br/>Storage hostname resolves through<br/>privatelink.blob.core.windows.net<br/>A record returns 10.60.1.62"]
-    C["NSG<br/>nsg-lab-workload<br/>AllowVnetOutBound permits VNet traffic"]
-    D["Route Table<br/>rt-lab-workload<br/>0.0.0.0/0 → Virtual Appliance<br/>10.60.1.62/32 route takes precedence"]
-    E["Private Endpoint<br/>pe-lab-storage<br/>10.60.1.62"]
-    F["Storage Account<br/>stmadhatlabchap5<br/>Public network access disabled"]
+    A["App Subnet<br/>Where the app runs<br/>10.60.1.0/24"]
+    B["DNS Lookup<br/>Finds the storage account's private IP<br/>10.60.1.62"]
+    C["NSG<br/>Allows traffic within the VNet"]
+    D["Route Table<br/>Normally sends traffic through the appliance<br/>The private endpoint route takes priority"]
+    E["Private Endpoint<br/>Private connection to storage<br/>10.60.1.62"]
+    F["Storage Account<br/>Public access disabled"]
 
     A --> B
     B --> A
