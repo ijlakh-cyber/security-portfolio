@@ -1,7 +1,7 @@
 # Network Like an Operative
 ## Tracing an Azure Workload's Network Path to a Private Storage Endpoint
 
-## Scenario
+## Scenario / Initial Ticket
 
 The app team has a new service running in snet-workload, and has discovered that it can communicate with the customer-data storage account. They don't understand how that connectivity is possible or what network path the traffic takes.
 
@@ -100,7 +100,7 @@ Opening the private DNS zone privatelink.blob.core.windows.net and looking at it
 
 The DNS record confirms that the storage account's hostname resolves to the private endpoint's IP address, allowing the workload to find it without relying on a public address. Now the picture is clear.
 
-## Summary of Findings and Ticket Response
+## Summary of Findings / Ticket Response
 
 The investigation confirms that the application workload can reach the customer-data storage account through a private endpoint pe-lab-storage within the snet-workload subnet.
 
@@ -112,8 +112,12 @@ The private DNS zone also contains an A record linking the storage account's hos
 
 ## Recommendations
 
-[Document any security or configuration recommendations, if applicable.]
-
+- Keep public network access disabled.  
+- Retain the private endpoint to maintain private access to the storage account, unless its presence is unintended.  
+- Regularly review NSG rules and routing tables to ensure they remain appropriate, paying particular attention to specific routes that may take precedence over broader routes.
+  
 ## Key Takeaways
 
-[Document the main technical lessons from the investigation.]
+- More specific routes take precedence over broader routes.  
+- Private endpoints allow private access to services without relying on public connectivity.
+- Private DNS links allow workloads to locate resources without hardcoding IPs.
