@@ -27,7 +27,7 @@ The investigation follows the network path hop-by-hop from the workload subnet t
 
 ### 1. VNet and Subnet - Hop 1
 
-The investigation first establishes where the application workload resides within the Vnet (virtual network).  
+The investigation first establishes where the application workload resides within the VNet (virtual network).  
 
 ![lab5-01](Screenshots/Lab5/lab5-01.png) 
 <sup><sub> **Figure 1: The VNet contains separate subnets for the application workload (origination point) and network appliance. The appliance can inspect and filter traffic routed through it.** </sub></sup>
@@ -96,7 +96,7 @@ The final step examines the private DNS configuration to understand how the stor
 Opening the private DNS zone privatelink.blob.core.windows.net and looking at its record sets under DNS Management reveals an A record for the storage account pointing to the IP found in Hop 4, which belongs to the private endpoint.
 
 ![lab5-09](Screenshots/Lab5/lab5-09.png)
-<sup><sub> **Figure 9: An A record for the storage account pointing to the private endpoint.** </sub></sup>
+<sup><sub> **Figure 9: An A record for the storage account pointing to the private endpoint's IP address.** </sub></sup>
 
 The DNS record confirms that the storage account's hostname resolves to the private endpoint's IP address, allowing the workload to find it without relying on a public address. Now the picture is clear.
 
@@ -104,7 +104,7 @@ The DNS record confirms that the storage account's hostname resolves to the priv
 
 The investigation confirms that the application workload can reach the customer-data storage account through a private endpoint pe-lab-storage within the snet-workload subnet.
 
-Although public network access is disabled on the storage account, the private endpoint provides an alternative means of access using a private IP address within the workload's subnet. Azure automatically creates a more specific route for this more specific address, which takes precedence over the broader user-defined route directing outbound traffic through the virtual appliance.
+Although public network access is disabled on the storage account, the private endpoint provides an alternative means of access using a private IP address within the workload's subnet. Azure automatically creates a more specific route (/32) for the endpoint's private IP address, which takes precedence over the broader (0.0.0.0/0) user-defined route directing outbound traffic through the virtual appliance.
 
 The private DNS zone also contains an A record linking the storage account's hostname to the private endpoint's IP address. This allows the workload to locate and communicate with the storage account without relying on its public endpoint.
 
@@ -114,10 +114,10 @@ The private DNS zone also contains an A record linking the storage account's hos
 
 - Keep public network access disabled.  
 - Retain the private endpoint to maintain private access to the storage account, unless its presence is unintended.  
-- Regularly review NSG rules and routing tables to ensure they remain appropriate, paying particular attention to specific routes that may take precedence over broader routes.
+- Regularly review NSG rules and route tables to ensure they remain appropriate, paying particular attention to specific routes that may take precedence over broader routes.
   
 ## Key Takeaways
 
 - More specific routes take precedence over broader routes.  
 - Private endpoints allow private access to services without relying on public connectivity.
-- Private DNS links allow workloads to locate resources without hardcoding IPs.
+- Private DNS records allow workloads to locate resources without hardcoding IPs.
