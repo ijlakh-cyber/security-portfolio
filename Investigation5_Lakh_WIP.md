@@ -91,7 +91,14 @@ The private endpoint explains how the workload can reach the storage account pri
 
 ### 5. Private DNS - Hop 5
 
-[Document the private DNS zone, A record, and fully qualified domain name.]
+The final step examines the private DNS configuration to understand how the storage account's hostname is linked to the private endpoint.
+
+Opening the private DNS zone privatelink.blob.core.windows.net and looking at its record sets under DNS Management reveals an A record for the storage account pointing to the IP found in Hop 4, which belongs to the private endpoint.
+
+![lab5-09](Screenshots/Lab5/lab5-09.png)
+<sup><sub> **Figure 9: An A record for the storage account pointing to the private endpoint.** </sub></sup>
+
+The DNS record confirms that the storage account's hostname resolves to the private endpoint's IP address, allowing the workload to find it without relying on a public address. Now the picture is clear.
 
 ## Findings
 
