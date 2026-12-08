@@ -82,7 +82,7 @@ And therein lies the rub. The storage account is reachable, public access is dis
 
 The private endpoint pe-lab-storage associated with the storage account sits within the snet-workload subnet.
 
-![lab5-08](Screenshots/Lab5/lab5-08.png)
+![lab5-08](Screenshots/Lab5/lab5-08.png) 
 <sup><sub> **Figure 8: The private endpoint's DNS configuration shows its private IP address alongside the storage account's FQDN.** </sub></sup>
 
 This private IP is significant because Azure automatically creates a more specific /32 system route for traffic destined for the endpoint. This takes precedence over the 0.0.0.0/0 UDR because Azure prioritises the most specific (longest prefix) matching route. This is why traffic destined for the private endpoint bypasses the virtual appliance, and thus bypasses inspection.
@@ -95,7 +95,7 @@ The final step examines the private DNS configuration to understand how the stor
 
 Opening the private DNS zone privatelink.blob.core.windows.net and looking at its record sets under DNS Management reveals an A record for the storage account pointing to the IP found in Hop 4, which belongs to the private endpoint.
 
-![lab5-09](Screenshots/Lab5/lab5-09.png)
+![lab5-09](Screenshots/Lab5/lab5-09.png) 
 <sup><sub> **Figure 9: An A record for the storage account pointing to the private endpoint's IP address.** </sub></sup>
 
 The DNS record confirms that the storage account's hostname resolves to the private endpoint's IP address, allowing the workload to find it without relying on a public address. Now the picture is clear.
