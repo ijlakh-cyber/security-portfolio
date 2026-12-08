@@ -14,7 +14,7 @@ Contact: ij.sec@protonmail.com · www.linkedin.com/in/isaaclakh
 | 2 | The Stolen Identity | App registration attack kill chain (Entra ID) | [Investigation2](Investigation2_Lakh.md) |
 | 3 | Privilege Audit | RBAC and least privilege | [Investigation3](Investigation3_Lakh.md) |
 | 4 | The Friday Deploy | Compute attack surface | [Investigation4](Investigation4_Lakh.md) |
-| 5 | Network the Operative | Network segmentation | [Investigation5](Investigation5_Lakh.md) |
+| 5 | The Network Trace | Network segmentation | [Investigation5](Investigation5_Lakh.md) |
 | 6 | Bucket Looting | Storage exposure hunting | coming, week 6 |
 | 7 | Find the Anomaly | Log analysis and KQL | coming, week 7 |
 | 8 | Hunt the Threat | SIEM operations (Sentinel) | coming, week 8 |
