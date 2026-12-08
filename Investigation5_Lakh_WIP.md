@@ -1,5 +1,5 @@
-# Network Like an Operative
-## Tracing an Azure Workload's Network Path to a Private Storage Endpoint
+# Following the Traffic
+## A hop-by-hop Investigation of Azure Networking and Private Endpoints
 
 ## Scenario / Initial Ticket
 
