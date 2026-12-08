@@ -94,22 +94,14 @@ Opening the private DNS zone privatelink.blob.core.windows.net and looking at it
 
 The DNS record confirms that the storage account's hostname resolves to the private endpoint's IP address, allowing the workload to find it without relying on a public address. Now the picture is clear.
 
-## Summary of Findings / Ticket Response
+## The Answer
 
-The investigation confirms that the application workload can reach the customer-data storage account through a private endpoint pe-lab-storage within the snet-workload subnet.
+The investigation confirms that the application workload can reach the customer-data storage account through the private endpoint pe-lab-storage within the snet-workload subnet. Although public network access is disabled on the storage account, the private endpoint provides an alternative means of access using a private IP address within the workload's subnet. The NSG's default outbound rules permit traffic within the virtual network, while Azure's more specific /32 system route for the endpoint's private IP takes precedence over the broader (0.0.0.0/0) user-defined route directing traffic through the virtual appliance. The private DNS zone also contains an A record linking the storage account's hostname to the endpoint's private IP, allowing the workload to locate and communicate with the storage account without relying on its public endpoint. In short, the connectivity is explained by the private endpoint and its associated DNS configuration, allowing traffic to reach the storage account through private connectivity rather than the public internet.
 
-Although public network access is disabled on the storage account, the private endpoint provides an alternative means of access using a private IP address within the workload's subnet. Azure automatically creates a more specific route (/32) for the endpoint's private IP address, which takes precedence over the broader (0.0.0.0/0) user-defined route directing outbound traffic through the virtual appliance.
+## Security Considerations
 
-The private DNS zone also contains an A record linking the storage account's hostname to the private endpoint's IP address. This allows the workload to locate and communicate with the storage account without relying on its public endpoint.
+The private endpoint's /32 system route takes precedence over the forced-tunnel UDR, meaning storage-bound traffic bypasses the virtual appliance and its inspection. Flag this with the network team to confirm whether this behaviour is understood and intentional.
 
-**Conclusion:** The connectivity is explained by the private endpoint and its associated DNS configuration. The traffic reaches the storage account through private connectivity rather than the public internet.
-
-## Recommendations
-
-- Keep public network access disabled.  
-- Retain the private endpoint to maintain private access to the storage account, unless its presence is unintended.  
-- Regularly review NSG rules and route tables to ensure they remain appropriate, paying particular attention to specific routes that may take precedence over broader routes.
-  
 ## Key Takeaways
 
 - More specific routes take precedence over broader routes.  
