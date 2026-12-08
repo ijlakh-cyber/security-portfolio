@@ -100,13 +100,15 @@ Opening the private DNS zone privatelink.blob.core.windows.net and looking at it
 
 The DNS record confirms that the storage account's hostname resolves to the private endpoint's IP address, allowing the workload to find it without relying on a public address. Now the picture is clear.
 
-## Findings
+## Summary of Findings and Ticket Response
 
-[Document the investigation findings and explain the network path.]
+The investigation confirms that the application workload can reach the customer-data storage account through a private endpoint pe-lab-storage within the snet-workload subnet.
 
-## Summary
+Although public network access is disabled on the storage account, the private endpoint provides an alternative means of access using a private IP address within the workload's subnet. Azure automatically creates a more specific route for this more specific address, which takes precedence over the broader user-defined route directing outbound traffic through the virtual appliance.
 
-[Summarise how the workload reaches the storage account and explain the traffic flow.]
+The private DNS zone also contains an A record linking the storage account's hostname to the private endpoint's IP address. This allows the workload to locate and communicate with the storage account without relying on its public endpoint.
+
+**Conclusion:** The connectivity is explained by the private endpoint and its associated DNS configuration. The traffic reaches the storage account through private connectivity rather than the public internet.
 
 ## Recommendations
 
