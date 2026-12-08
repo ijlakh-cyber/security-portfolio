@@ -1,40 +1,34 @@
 # Network the Operative
 ## A hop-by-hop Investigation of Azure Networking and Private Endpoints
 
-## Scenario / Initial Ticket
+## The Ticket
 
-The app team has a new service running in snet-workload, and has discovered that it can communicate with the customer-data storage account. They don't understand how that connectivity is possible or what network path the traffic takes.
+'We have a new service running in snet-workload that can communicate with the customer-data storage account. We don't understand how this connectivity is possible or what network path the traffic takes.'
 
-
-## Environment
-
-Platform: Microsoft Azure  
-Cloud Environment: Live multi-user Azure training tenant  
-Services: Virtual Networks, Subnets, Network Security Groups, User Defined Routes, Azure Private Endpoints, Private DNS  
-Tools: Azure Portal  
-Access Level: Reader (read-only)  
-Scope: vnet-lab-chap5, snet-workload, and associated network security, routing, and private endpoint configurations  
+Assessment: Microsoft Azure | Azure Portal | Reader access (read-only)  
 
 ## Documentation & Redaction
 
 Screenshots included in this report have been selectively censored to remove sensitive environment identifiers and preserve the confidentiality of the training tenant. Lab flags and challenge-specific identifiers have also been redacted to maintain the integrity of the exercise and avoid disclosing solutions.
 
-## Methodology
+## Trace Methodology
 
-The investigation follows the network path hop-by-hop from the workload subnet to the customer-data storage account, examining each layer of the Azure network stack to determine how traffic is filtered, routed, and resolved. 
+The trace follows the network path hop-by-hop from the workload subnet to the customer-data storage account, examining each layer of the Azure network stack to determine how traffic is filtered, routed, and resolved. 
 
-## Investigation Procedure
+## The Trace
 
-### 1. VNet and Subnet - Hop 1
+### Hop 1. VNet — Where does the traffic start?
 
-The investigation first establishes where the application workload resides within the VNet (virtual network).  
+The trace first establishes where the application workload resides within the VNet (virtual network).  
 
 ![lab5-01](Screenshots/Lab5/lab5-01.png) 
-<sup><sub> **Figure 1: The VNet contains separate subnets for the application workload (origination point) and network appliance. The appliance can inspect and filter traffic routed through it.** </sub></sup>
+<sup><sub> **Figure 1: The VNet contains separate subnets for the application workload and network appliance.** </sub></sup>
+
+The application workload resides in snet-workload, within vnet-lab-chap5. The subnet has an address range of 10.60.1.0/24, separate from the network appliance subnet.
 
 With the workload's subnet successfully identified, the next step is to examine its associated NSG (network security group).
 
-### 2. NSG - Hop 2
+### Hop 2. NSG — What traffic is permitted?
 
 An NSG acts as a filter for network traffic entering and leaving a subnet or network interface. It uses rules to determine which traffic is allowed or denied based on factors such as source, destination, port, and protocol.
 
@@ -45,6 +39,8 @@ The investigation finds an NSG associated with the subnet where the application 
 
 ![lab5-03](Screenshots/Lab5/lab5-03.png) 
 <sup><sub> **Figure 3: The filtering configuration of the NSG as shown by its inbound and outbound rules. Note the custom inbound rule.** </sub></sup>
+
+The workload subnet is associated with nsg-lab-workload. Its inbound rules include a custom HTTPS allow rule at priority 310 and a custom deny rule at priority 4000. There are no custom outbound rules, so the default outbound rules apply. In particular, AllowVnetOutBound permits traffic destined for the virtual network, including the private endpoint.
 
 There are no custom outbound rules, so the default outbound rules apply. However, there is one custom inbound rule. The HTTPS exception at priority 310 takes precedence over the custom deny rule at priority 4000, because lower priority numbers are evaluated first.
 
