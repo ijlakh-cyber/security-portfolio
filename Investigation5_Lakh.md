@@ -15,6 +15,23 @@ Screenshots included in this report have been selectively censored to remove sen
 
 The trace follows the network path hop-by-hop from the workload subnet to the customer-data storage account, examining each layer of the Azure network stack to determine how traffic is filtered, routed, and resolved. 
 
+```mermaid
+flowchart LR
+    A["App Subnet<br/>Application originates request"]
+    B["DNS Lookup<br/>Azure DNS follows public CNAME<br/>Private zone returns endpoint IP"]
+    C["NSG<br/>Outbound VNet traffic permitted"]
+    D["Route Table<br/>PE /32 system route outranks<br/>0.0.0.0/0 UDR"]
+    E["Private Endpoint<br/>Private connection to Azure Storage"]
+    F["Storage Account<br/>Public access disabled"]
+
+    A --> B
+    B --> A
+    A --> C
+    C --> D
+    D --> E
+    E --> F
+```
+
 ## The Trace
 
 ### Hop 1. VNet — Where does the traffic start?
