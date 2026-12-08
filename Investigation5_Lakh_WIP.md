@@ -1,4 +1,4 @@
-# Following the Traffic
+# Network the Operative
 ## A hop-by-hop Investigation of Azure Networking and Private Endpoints
 
 ## Scenario / Initial Ticket
