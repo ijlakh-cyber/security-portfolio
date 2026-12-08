@@ -73,7 +73,21 @@ This establishes the expected route for outbound traffic, but the expected route
 
 ### 4. Private Endpoint - Hop 4
 
-[Document the private endpoint configuration, associated NIC, and private IP.]
+The reachable customer-data storage account's network settings are reviewed to establish its public accessibility.
+
+![lab5-07](Screenshots/Lab5/lab5-07.png) 
+<sup><sub> **Figure 7: Public access is disabled.** </sub></sup>
+
+And therein lies the rub. The storage account is reachable, public access is disabled, and the expected outbound route points elsewhere. A private endpoint is another resource worth investigating because it allows an Azure service to be accessed privately through a VNet, rather than over the public internet.
+
+The private endpoint pe-lab-storage associated with the storage account sits within the snet-workload subnet.
+
+![lab5-08](Screenshots/Lab5/lab5-08.png)
+<sup><sub> **Figure 8: The private endpoint's DNS configuration shows its private IP address alongside the storage account's FQDN.** </sub></sup>
+
+This private IP is significant because Azure automatically creates a more specific /32 system route for traffic destined for the endpoint. This takes precedence over the 0.0.0.0/0 UDR because Azure prioritises the most specific (longest prefix) matching route. This is why traffic destined for the private endpoint bypasses the virtual appliance, and thus bypasses inspection.
+
+The private endpoint explains how the workload can reach the storage account privately. The next step is to examine how the workload finds that endpoint.
 
 ### 5. Private DNS - Hop 5
 
