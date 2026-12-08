@@ -15,23 +15,6 @@ Screenshots included in this report have been selectively censored to remove sen
 
 The trace follows the network path hop-by-hop from the workload subnet to the customer-data storage account, examining each layer of the Azure network stack to determine how traffic is filtered, routed, and resolved. 
 
-```mermaid
-flowchart LR
-    A["App Subnet<br/>Application originates request"]
-    B["DNS Lookup<br/>Azure DNS follows public CNAME<br/>Private zone returns endpoint IP"]
-    C["NSG<br/>Outbound VNet traffic permitted"]
-    D["Route Table<br/>PE /32 system route outranks<br/>0.0.0.0/0 UDR"]
-    E["Private Endpoint<br/>Private connection to Azure Storage"]
-    F["Storage Account<br/>Public access disabled"]
-
-    A --> B
-    B --> A
-    A --> C
-    C --> D
-    D --> E
-    E --> F
-```
-
 ## The Trace
 
 ### Hop 1. VNet — Where does the traffic start?
@@ -110,6 +93,23 @@ Opening the private DNS zone privatelink.blob.core.windows.net and looking at it
 <sup><sub> **Figure 9: An A record for the storage account pointing to the private endpoint's IP address.** </sub></sup>
 
 The DNS record confirms that the storage account's hostname resolves to the private endpoint's IP address, allowing the workload to find it without relying on a public address. Now the picture is clear.
+
+```mermaid
+flowchart LR
+    A["App Subnet<br/>snet-workload<br/>10.60.1.0/24"]
+    B["DNS Lookup<br/>Storage hostname resolves through<br/>privatelink.blob.core.windows.net<br/>A record returns 10.60.1.62"]
+    C["NSG<br/>nsg-lab-workload<br/>AllowVnetOutBound permits VNet traffic"]
+    D["Route Table<br/>rt-lab-workload<br/>0.0.0.0/0 → Virtual Appliance<br/>10.60.1.62/32 route takes precedence"]
+    E["Private Endpoint<br/>pe-lab-storage<br/>10.60.1.62"]
+    F["Storage Account<br/>stmadhatlabchap5<br/>Public network access disabled"]
+
+    A --> B
+    B --> A
+    A --> C
+    C --> D
+    D --> E
+    E --> F
+```
 
 ## The Answer
 
