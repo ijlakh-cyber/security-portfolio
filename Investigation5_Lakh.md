@@ -1,4 +1,4 @@
-# Network the Operative
+# The Network Trace
 ## A hop-by-hop Investigation of Azure Networking and Private Endpoints
 
 ## The Ticket
