@@ -40,16 +40,16 @@ The investigation finds an NSG associated with the subnet where the application 
 ![lab5-03](Screenshots/Lab5/lab5-03.png) 
 <sup><sub> **Figure 3: The filtering configuration of the NSG as shown by its inbound and outbound rules. Note the custom inbound rule.** </sub></sup>
 
-The workload subnet is associated with nsg-lab-workload. Its inbound rules include a custom HTTPS allow rule at priority 310 and a custom deny rule at priority 4000. There are no custom outbound rules, so the default outbound rules apply. In particular, AllowVnetOutBound permits traffic destined for the virtual network, including the private endpoint.
+The workload subnet is associated with nsg-lab-workload. Its inbound rules include a custom HTTPS allow rule at priority 310 and a custom deny rule at priority 4000. Because lower priority numbers are evaluated first, the HTTPS exception takes precedence over the custom deny rule for traffic matching its conditions.
 
-There are no custom outbound rules, so the default outbound rules apply. However, there is one custom inbound rule. The HTTPS exception at priority 310 takes precedence over the custom deny rule at priority 4000, because lower priority numbers are evaluated first.
-
-A closer look at this rule reveals that only one source IP is explicitly permitted to reach the workload over HTTPS (443).
+A closer look at the allow rule reveals that it permits traffic from one specific source IP over HTTPS (TCP port 443).
 
 ![lab5-04](Screenshots/Lab5/lab5-04.png) 
 <sup><sub> **Figure 4: The only explicitly permitted source IP.** </sub></sup>
 
-The NSG establishes which traffic is permitted to reach the workload. The next step is to examine how traffic leaving the subnet is routed towards its destination.
+There are no custom outbound rules, so the default outbound rules apply. In particular, AllowVnetOutBound permits traffic destined for the virtual network, including traffic to the private endpoint.
+
+The NSG therefore provides an outbound path for the workload to reach the private endpoint. The next step is to examine how the route table directs that traffic towards its destination.
 
 ### 3. Route Table - Hop 3
 
