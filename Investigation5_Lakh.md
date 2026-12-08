@@ -47,8 +47,6 @@ A closer look at the allow rule reveals that it permits traffic from one specifi
 ![lab5-04](Screenshots/Lab5/lab5-04.png) 
 <sup><sub> **Figure 4: The only explicitly permitted source IP.** </sub></sup>
 
-There are no custom outbound rules, so the default outbound rules apply. In particular, AllowVnetOutBound permits traffic destined for the virtual network, including traffic to the private endpoint.
-
 The NSG therefore provides an outbound path for the workload to reach the private endpoint. The next step is to examine how the route table directs that traffic towards its destination.
 
 ### 3. Route Table - Hop 3
