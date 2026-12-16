@@ -6,7 +6,7 @@
 
 'Our application retrieves a connection string from Azure Key Vault at startup. We know the secret exists, but we haven't traced where it leads or how the application reaches the customer data. Can you investigate the connection and explain how it works?'  
 
-**Assessment:** Microsoft Azure | Azure Portal | Reader access (read-only) | Key Vault Secrets User (secret read access)
+Assessment: Microsoft Azure | Azure Portal | Reader access (read-only) | Key Vault Secrets User (secret read access)
 
 ## 1. The Data
 
