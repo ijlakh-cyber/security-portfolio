@@ -12,6 +12,10 @@ Assessment: Microsoft Azure | Azure Portal | Reader access (read-only) | Key Vau
 
 [Identify the primary storage account, its type, redundancy and Blob service endpoint.]
 
+The trace begins at the storage account with the customer data. It is a StorageV2 account with GZRS redundancy over Central US and East US.
+
+
+
 ## 2. The Key Posture
 
 [Determine whether Shared Key access is enabled. Identify the managed identity and its assigned permissions.]
