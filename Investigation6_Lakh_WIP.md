@@ -94,30 +94,38 @@ Through this backup account, sensitive customer data is exposed to anyone on the
 
 ```mermaid
 flowchart LR
-    subgraph PRIMARY["Primary Storage Account"]
+    subgraph P["PRIMARY STORAGE"]
         direction TB
-        A["Identity-based access"]
-        B["Private network path"]
-        C["Secret stored in Key Vault"]
+        P1["Entra ID<br/>Managed identity"]
+        P2["Private endpoint"]
+        P3["Key Vault<br/>Connection string"]
+        P1 --- P2 --- P3
+        P4[("Customer data")]
+        P2 --> P4
     end
 
-    subgraph BACKUP["Backup Storage Account"]
+    subgraph B["BACKUP STORAGE"]
         direction TB
-        D["Public network access enabled"]
-        E["Blob public access allowed"]
-        F["Customer data exposed"]
-        D --> E --> F
+        B1["Public network access"]
+        B2["Anonymous Blob access"]
+        B3[("Copy of customer data")]
+        B1 --> B2 --> B3
     end
 
-    U(("Anonymous user")) -->|"Direct access"| BACKUP
+    U(("Anonymous<br/>user"))
+    U -->|"No authentication required"| B3
 
-    classDef secure fill:#dcfce7,stroke:#16a34a,color:#14532d
-    classDef exposed fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
-    classDef attacker fill:#f3f4f6,stroke:#6b7280,color:#111827
-
-    class A,B,C secure
-    class D,E,F exposed
-    class U attacker
+    style P fill:#eff6ff,stroke:#3b82f6,stroke-width:2px,color:#1e3a8a
+    style B fill:#fff1f2,stroke:#e11d48,stroke-width:2px,color:#881337
+    style P1 fill:#dbeafe,stroke:#3b82f6,color:#1e3a8a
+    style P2 fill:#dbeafe,stroke:#3b82f6,color:#1e3a8a
+    style P3 fill:#dbeafe,stroke:#3b82f6,color:#1e3a8a
+    style P4 fill:#bfdbfe,stroke:#2563eb,color:#1e3a8a
+    style B1 fill:#ffe4e6,stroke:#e11d48,color:#881337
+    style B2 fill:#ffe4e6,stroke:#e11d48,color:#881337
+    style B3 fill:#fecdd3,stroke:#e11d48,color:#881337
+    style U fill:#f3f4f6,stroke:#6b7280,color:#111827
+    linkStyle 5 stroke:#e11d48,stroke-width:3px
 ```
 
 ## Recommendations
