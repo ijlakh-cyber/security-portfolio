@@ -90,12 +90,38 @@ An incognito window confirms the exposure.
 
 Through this backup account, sensitive customer data is exposed to anyone on the internet.  
 
+## Assessment 
 
+flowchart LR
+    subgraph PRIMARY["Primary Storage Account"]
+        direction TB
+        A["Identity-based access"]
+        B["Private network path"]
+        C["Secret stored in Key Vault"]
+    end
 
+    subgraph BACKUP["Backup Storage Account"]
+        direction TB
+        D["Public network access enabled"]
+        E["Blob public access allowed"]
+        F["Customer data exposed"]
+        D --> E --> F
+    end
 
-## Assessment & Recommendations
+    U(("Anonymous user")) -->|"Direct access"| BACKUP
 
-[Answer the original ticket. Contrast the primary storage account with the second account. Explain the exposure and recommend remediation and preventative detection.]
+    classDef secure fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef exposed fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    classDef attacker fill:#f3f4f6,stroke:#6b7280,color:#111827
+
+    class A,B,C secure
+    class D,E,F exposed
+    class U attacker
+
+    ```
+
+## Recommendations
+
 
 ## Key Takeaways
 
