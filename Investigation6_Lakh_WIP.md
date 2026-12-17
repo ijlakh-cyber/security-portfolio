@@ -92,6 +92,7 @@ Through this backup account, sensitive customer data is exposed to anyone on the
 
 ## Assessment 
 
+```mermaid
 flowchart LR
     subgraph PRIMARY["Primary Storage Account"]
         direction TB
@@ -117,8 +118,7 @@ flowchart LR
     class A,B,C secure
     class D,E,F exposed
     class U attacker
-
-    ```
+```
 
 ## Recommendations
 
