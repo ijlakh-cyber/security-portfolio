@@ -15,7 +15,7 @@ The trace begins at the storage account with the customer data. It is a StorageV
 ![lab6-01](Screenshots/Lab6/lab6-01.png) 
 <sup><sub> **Figure 1: The primary storage account overview.** </sub></sup>  
 
-Identified the Blob service endpoint, which hosts the files and data stored within the storage account.
+The Blob service endpoint hosts the files and data stored within the storage account.
 
 ![lab6-02](Screenshots/Lab6/lab6-02.png) 
 <sup><sub> **Figure 2: The Blob endpoint is the address used to access Blob Storage where the customer data lives.** </sub></sup>  
@@ -35,6 +35,19 @@ In lieu of key access, IAM is used to authenticate. A foray into the access cont
 <sup><sub> **Figure 4: A managed identity holds this role, granting it certain permissions to Blob data.** </sub></sup>  
 
 ## 3. The Network
+
+The storage account's access configuration also determines how it can be reached over the network.  
+
+Public network access allows resources to be accessed through the storage account's public endpoint. It is disabled here, which again, is good security hygiene.  
+
+![lab6-05](Screenshots/Lab6/lab6-05.png) 
+<sup><sub> **Figure 5: Public network access is disabled.** </sub></sup> 
+
+Instead a private endpoint is in use, i.e. the app reaches the customer data through a private IP in a VNet.
+
+
+![lab6-06](Screenshots/Lab6/lab6-06.png) 
+<sup><sub> **Figure 6: The hostname found in figure 2 resolves to one private address for anything inside this VNet.** </sub></sup> 
 
 [Investigate public network access, the approved Private Endpoint and its private IP address. Explain how the application reaches the storage account.]
 
