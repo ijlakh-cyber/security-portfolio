@@ -23,9 +23,15 @@ Identified the Blob service endpoint, which hosts the files and data stored with
 
 ## 2. The Key Posture
 
-Access to the storage account is governed by its authentication settings.
+Access to the storage account is governed by its authentication settings. Storage account key access is off, which is good security hygiene. 
 
-[Determine whether Shared Key access is enabled. Identify the managed identity and its assigned permissions.]
+![lab6-03](Screenshots/Lab6/lab6-03.png) 
+<sup><sub> **Figure 3: The configuration blade reveals the settings in place.** </sub></sup>  
+
+In lieu of a key access, IAM is used. A foray into the access control blade reveals which Managed Identity has resource permissions assigned on the storage account.
+
+
+Identify the managed identity and its assigned permissions.]
 
 ## 3. The Network
 
