@@ -32,7 +32,7 @@ In lieu of key access, IAM is used to authenticate. A foray into the access cont
 
 
 ![lab6-04](Screenshots/Lab6/lab6-04.png) 
-<sup><sub> **Figure 4: A managed identity holds this role, granting it read and write access to Blob data.** </sub></sup>  
+<sup><sub> **Figure 4: A managed identity holds this role, granting it certain permissions to Blob data.** </sub></sup>  
 
 ## 3. The Network
 
