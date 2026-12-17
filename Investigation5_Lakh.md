@@ -1,5 +1,5 @@
 # The Network Trace
-## A hop-by-hop Investigation of Azure Networking and Private Endpoints
+## A Hop-by-Hop Investigation of Azure Networking and Private Endpoints
 
 ## The Ticket
 
