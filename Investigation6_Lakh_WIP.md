@@ -60,6 +60,8 @@ The application first authenticates to Key Vault using its managed identity, the
 
 This avoids storing sensitive credentials and the headache therein. Instead, the application uses its Entra identity and assigned permissions to access the secret directly from the vault.
 
+Thus, the application follows a sound security posture, using identity-based authentication, private network access, and Key Vault to protect its connection credentials.  
+
 ## 5. The Second Copy
 
 [Review the wider resource group. Identify the second storage account, investigate its public exposure, enumerate the anonymous container and inspect the exported file.]
