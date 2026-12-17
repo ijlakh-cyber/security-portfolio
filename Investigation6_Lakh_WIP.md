@@ -28,7 +28,7 @@ Access to the storage account is governed by its authentication settings. Storag
 ![lab6-03](Screenshots/Lab6/lab6-03.png) 
 <sup><sub> **Figure 3: Shared Key access is disabled.** </sub></sup>  
  
-In lieu of key access, IAM is used to authenticate. A foray into the access control blade reveals which Managed Identity has resource permissions assigned on the storage account. This role possesses the Storage Blob Data Contributor role, which grants read, write, and delete permissions on Blob data.
+In lieu of key access, IAM is used to authenticate. A foray into the access control blade reveals which Managed Identity has resource permissions assigned on the storage account. This identity possesses the Storage Blob Data Contributor role, which grants read, write, and delete permissions on Blob data.
 
 
 ![lab6-04](Screenshots/Lab6/lab6-04.png) 
