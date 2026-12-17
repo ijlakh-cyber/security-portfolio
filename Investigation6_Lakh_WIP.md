@@ -28,7 +28,7 @@ Access to the storage account is governed by its authentication settings. Storag
 ![lab6-03](Screenshots/Lab6/lab6-03.png) 
 <sup><sub> **Figure 3: Shared Key access is disabled.** </sub></sup>  
  
-In lieu of key access, IAM is used to authenticate. A foray into the access control blade reveals which Managed Identity has resource permissions assigned on the storage account. This identity possesses the Storage Blob Data Contributor role, which grants read, write, and delete permissions on Blob data.
+In lieu of key access, IAM is used to authenticate. A foray into the access control blade reveals which managed identity has resource permissions assigned on the storage account. This identity possesses the Storage Blob Data Contributor role, which grants read, write, and delete permissions on Blob data.
 
 
 ![lab6-04](Screenshots/Lab6/lab6-04.png) 
@@ -47,13 +47,18 @@ Instead a private endpoint is in use, i.e. the app reaches the customer data thr
 
 
 ![lab6-06](Screenshots/Lab6/lab6-06.png) 
-<sup><sub> **Figure 6: The hostname found in figure 2 resolves to one private address for anything inside this VNet.** </sub></sup> 
-
-[Investigate public network access, the approved Private Endpoint and its private IP address. Explain how the application reaches the storage account.]
+<sup><sub> **Figure 6: The hostname found in figure 2 resolves to one private address for anything inside this VNet.** </sub></sup>  
 
 ## 4. The Secret
 
-[Identify the Key Vault secret, retrieve its current value and explain how the application securely retrieves its connection string using a managed identity.]
+The application has a private route to the storage account, but it still needs a way to authenticate. That process involves Azure Key Vault.  
+
+The application first authenticates to Key Vault using its managed identity, then retrieves the app-db-connection secret.   
+
+![lab6-07](Screenshots/Lab6/lab6-07.png) 
+<sup><sub> **Figure 7: The secret retrieved by the app.** </sub></sup>  
+
+This avoids storing sensitive credentials and the headache therein. Instead, the application uses its Entra identity and assigned permissions to access the secret directly from the vault.
 
 ## 5. The Second Copy
 
