@@ -26,12 +26,13 @@ Identified the Blob service endpoint, which hosts the files and data stored with
 Access to the storage account is governed by its authentication settings. Storage account key access is off, which is good security hygiene. 
 
 ![lab6-03](Screenshots/Lab6/lab6-03.png) 
-<sup><sub> **Figure 3: The configuration blade reveals the settings in place.** </sub></sup>  
+<sup><sub> **Figure 3: Shared Key access is disabled.** </sub></sup>  
+ 
+In lieu of key access, IAM is used to authenticate. A foray into the access control blade reveals which Managed Identity has resource permissions assigned on the storage account. This role possesses the Storage Blob Data Contributor role, which grants read, write, and delete permissions on Blob data.
 
-In lieu of a key access, IAM is used. A foray into the access control blade reveals which Managed Identity has resource permissions assigned on the storage account.
 
-
-Identify the managed identity and its assigned permissions.]
+![lab6-04](Screenshots/Lab6/lab6-04.png) 
+<sup><sub> **Figure 4: A managed identity holds this role, granting it read and write access to Blob data.** </sub></sup>  
 
 ## 3. The Network
 
