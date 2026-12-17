@@ -64,7 +64,26 @@ Thus, the application follows a sound security posture, using identity-based aut
 
 ## 5. The Second Copy
 
-[Review the wider resource group. Identify the second storage account, investigate its public exposure, enumerate the anonymous container and inspect the exported file.]
+The primary storage account is secure, but the wider resource group's security posture had not yet been assessed.
+
+A review of the wider resource group reveals a backup storage account. The logical course is to analyse this account the same way as the primary one.
+
+It is made immediately apparent that the same security posture was not adhered to with the backup account.
+
+![lab6-08](Screenshots/Lab6/lab6-08.png) 
+<sup><sub> **Figure 8: The backup account strays from the primary account configuration.** </sub></sup> 
+
+The backup account has public network access enabled and blob public access is allowed. This means that sensitive customer data is exposed to anyone on the internet. Needless to say, this is disastrous. 
+
+The public listing URL is constructed by combining the storage account's Blob endpoint with the container name, followed by query parameters requesting a list of its contents.
+
+![lab6-09](Screenshots/Lab6/lab6-09.png) 
+<sup><sub> **Figure 9: The constructed public listing URL.** </sub></sup> 
+
+An ingonito window confirms the exposure. 
+
+![lab6-10](Screenshots/Lab6/lab6-10.png) 
+<sup><sub> **Figure 10: The constructed public listing URL.** </sub></sup>  
 
 ## Assessment & Recommendations
 
