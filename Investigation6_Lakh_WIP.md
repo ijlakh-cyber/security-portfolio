@@ -1,6 +1,6 @@
 
 # Bucket Looting
-## placeholder
+## Uncovering Publicly Exposed Cloud Storage
 
 ## The Ticket
 
@@ -92,46 +92,23 @@ Through this backup account, sensitive customer data is exposed to anyone on the
 
 ## Assessment 
 
-```mermaid
-flowchart LR
-    subgraph P["PRIMARY STORAGE"]
-        direction TB
-        P1["Entra ID<br/>Managed identity"]
-        P2["Private endpoint"]
-        P3["Key Vault<br/>Connection string"]
-        P1 --- P2 --- P3
-        P4[("Customer data")]
-        P2 --> P4
-    end
+| Primary storage account | Backup storage account |
+|---|---|
+| Identity-based Access | Anonymous access |
+| Shared Key access disabled | Blob public access allowed |
+| Private endpoint | Public network access enabled |
+| Connection string retrieved from Key Vault | Customer data accessible without authentication |
+| **Protected** | **Exposed** |
 
-    subgraph B["BACKUP STORAGE"]
-        direction TB
-        B1["Public network access"]
-        B2["Anonymous Blob access"]
-        B3[("Copy of customer data")]
-        B1 --> B2 --> B3
-    end
+The application retrieves its connection string from Azure Key Vault using a managed identity. That identity has the Storage Blob Data Contributor role on the primary storage account, which is configured to disable Shared Key access and public network access. A private endpoint provides the network path to the customer data.
 
-    U(("Anonymous<br/>user"))
-    U -->|"No authentication required"| B3
-
-    style P fill:#eff6ff,stroke:#3b82f6,stroke-width:2px,color:#1e3a8a
-    style B fill:#fff1f2,stroke:#e11d48,stroke-width:2px,color:#881337
-    style P1 fill:#dbeafe,stroke:#3b82f6,color:#1e3a8a
-    style P2 fill:#dbeafe,stroke:#3b82f6,color:#1e3a8a
-    style P3 fill:#dbeafe,stroke:#3b82f6,color:#1e3a8a
-    style P4 fill:#bfdbfe,stroke:#2563eb,color:#1e3a8a
-    style B1 fill:#ffe4e6,stroke:#e11d48,color:#881337
-    style B2 fill:#ffe4e6,stroke:#e11d48,color:#881337
-    style B3 fill:#fecdd3,stroke:#e11d48,color:#881337
-    style U fill:#f3f4f6,stroke:#6b7280,color:#111827
-    linkStyle 5 stroke:#e11d48,stroke-width:3px
-```
+However, a second storage account in the same resource group contains a copy of that data. Unlike the primary account, the backup has public network access enabled and Blob public access allowed. Its container can be listed and customer data accessed anonymously, without authentication. Thus, the backup account exposes the same customer data that the primary account is configured to protect.
 
 ## Recommendations
 
+Remediation should include disabling public access, restricting network access, and reviewing whether the exposed backup is still required. Any exposed data should be treated as potentially compromised, with appropriate investigation and response. Preventative measures could include a policy to detect publicly accessible storage accounts, with a deny policy to prevent non-compliant deployments
 
-## Key Takeaways
+## Key Takeaway
 
-[Summarise the investigation, the importance of reviewing the wider environment and why securing one resource does not guarantee that all copies of its data are secure.]
+Hardening is not a property of a single resource or control. It must extend to every place the data lives. Temporary backups and exports created for convenience can outlive their purpose and become forgotten exposure points.
 
