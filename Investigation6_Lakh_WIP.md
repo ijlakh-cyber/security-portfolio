@@ -68,22 +68,30 @@ The primary storage account is secure, but the wider resource group's security p
 
 A review of the wider resource group reveals a backup storage account. The logical course is to analyse this account the same way as the primary one.
 
-It is made immediately apparent that the same security posture was not adhered to with the backup account.
+It becomes immediately apparent that the same security posture was not adhered to with the backup account.
 
 ![lab6-08](Screenshots/Lab6/lab6-08.png) 
 <sup><sub> **Figure 8: The backup account strays from the primary account configuration.** </sub></sup> 
 
-The backup account has public network access enabled and blob public access is allowed. This means that sensitive customer data is exposed to anyone on the internet. Needless to say, this is disastrous. 
+The backup account has public network access enabled and blob public access is allowed. The consequence of such settings will follow.
 
 The public listing URL is constructed by combining the storage account's Blob endpoint with the container name, followed by query parameters requesting a list of its contents.
 
 ![lab6-09](Screenshots/Lab6/lab6-09.png) 
 <sup><sub> **Figure 9: The constructed public listing URL.** </sub></sup> 
 
-An ingonito window confirms the exposure. 
+An incognito window confirms the exposure. 
 
 ![lab6-10](Screenshots/Lab6/lab6-10.png) 
-<sup><sub> **Figure 10: The constructed public listing URL.** </sub></sup>  
+<sup><sub> **Figure 10: The exposed URL.** </sub></sup>  
+
+![lab6-11](Screenshots/Lab6/lab6-11.png) 
+<sup><sub> **Figure 11: The exposed customer data accessed anonymously through the exposed URL.** </sub></sup>  
+
+Through this backup account, sensitive customer data is exposed to anyone on the internet.  
+
+
+
 
 ## Assessment & Recommendations
 
